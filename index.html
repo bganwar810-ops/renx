@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarl Novo Transit - خدمات العبور الجمركي</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="login-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1601581875101-85b403a39826?w=800&q=80" alt="شاحنة نقل" class="login-background-image">
+                    <div class="login-image-overlay"></div>
+                    <div class="login-brand">
+                        <h1>Sarl Novo Transit</h1>
+                        <p>خدمات العبور الجمركي والنقل اللوجستي</p>
+                        <div class="login-features">
+                            <div class="login-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>خدمات احترافية</span>
+                            </div>
+                            <div class="login-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>فريق متخصص</span>
+                            </div>
+                            <div class="login-feature">
+                                <span class="feature-icon">✓</span>
+                                <span>سرعة في التنفيذ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="login-right">
+                <button class="close-login" onclick="closeLogin()">×</button>
+                <div class="login-content">
+                    <div class="login-logo">
+                        <div class="logo-circle">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="20" y="50" width="50" height="30" fill="rgba(251, 191, 36, 0.9)" rx="3"/>
+                                <rect x="15" y="45" width="25" height="25" fill="rgba(251, 191, 36, 0.8)" rx="3"/>
+                                <circle cx="30" cy="85" r="8" fill="rgba(15, 23, 42, 0.8)"/>
+                                <circle cx="60" cy="85" r="8" fill="rgba(15, 23, 42, 0.8)"/>
+                                <rect x="70" y="55" width="20" height="20" fill="rgba(59, 130, 246, 0.7)" rx="2"/>
+                            </svg>
+                        </div>
+                        <h2>مرحباً بك</h2>
+                        <p>سجل دخولك للوصول إلى خدماتنا</p>
+                    </div>
+                    <!-- Login Form -->
+                    <form class="login-form-main" id="mainLoginForm">
+                        <div class="form-group-login">
+                            <label for="userEmail">البريد الإلكتروني</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="userEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                            </div>
+                        </div>
+                        <div class="form-group-login">
+                            <label for="userPassword">كلمة المرور</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="userPassword" placeholder="أدخل كلمة المرور" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="rememberMe">
+                                <span>تذكرني</span>
+                            </label>
+                            <a href="#" class="forgot-password" onclick="showForgotPassword(); return false;">نسيت كلمة المرور؟</a>
+                        </div>
+                        <button type="submit" class="btn-login">تسجيل الدخول</button>
+                        <div class="login-divider">
+                            <span>أو</span>
+                        </div>
+                        <div class="social-login">
+                            <button type="button" class="btn-social btn-google" onclick="loginWithGoogle()">
+                                <span>🔍</span>
+                                تسجيل الدخول بـ Google
+                            </button>
+                            <button type="button" class="btn-social btn-facebook" onclick="loginWithFacebook()">
+                                <span>📘</span>
+                                تسجيل الدخول بـ Facebook
+                            </button>
+                        </div>
+                        <div class="signup-link">
+                            <p>ليس لديك حساب؟ <a href="#" onclick="showSignup(); return false;">إنشاء حساب جديد</a></p>
+                        </div>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form class="login-form-main" id="signupForm" style="display: none;">
+                        <div class="form-group-login">
+                            <label for="signupName">الاسم الكامل</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="signupName" placeholder="أدخل اسمك الكامل" required>
+                            </div>
+                        </div>
+                        <div class="form-group-login">
+                            <label for="signupEmail">البريد الإلكتروني</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="signupEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                            </div>
+                        </div>
+                        <div class="form-group-login">
+                            <label for="signupPhone">رقم الهاتف</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📞</span>
+                                <input type="tel" id="signupPhone" placeholder="أدخل رقم هاتفك" required>
+                            </div>
+                        </div>
+                        <div class="form-group-login">
+                            <label for="signupPassword">كلمة المرور</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="signupPassword" placeholder="أدخل كلمة المرور (8 أحرف على الأقل)" required minlength="8" oninput="checkPasswordStrengthIndicator()">
+                                <button type="button" class="toggle-password" onclick="toggleSignupPassword()">👁️</button>
+                            </div>
+                            <div id="passwordStrengthIndicator" class="password-strength-indicator" style="display: none;">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strengthFill"></div>
+                                </div>
+                                <div class="strength-text" id="strengthText"></div>
+                                <ul class="password-requirements" id="passwordRequirements">
+                                    <li id="req-length">8 أحرف على الأقل</li>
+                                    <li id="req-uppercase">حرف كبير</li>
+                                    <li id="req-lowercase">حرف صغير</li>
+                                    <li id="req-number">رقم</li>
+                                    <li id="req-special">رمز خاص</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="form-group-login">
+                            <label for="signupConfirmPassword">تأكيد كلمة المرور</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="signupConfirmPassword" placeholder="أعد إدخال كلمة المرور" required>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <span>أوافق على <a href="#" onclick="showTerms(); return false;">الشروط والأحكام</a></span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-login">إنشاء حساب</button>
+                        <div class="signup-link">
+                            <p>لديك حساب بالفعل؟ <a href="#" onclick="showLoginForm(); return false;">تسجيل الدخول</a></p>
+                        </div>
+                    </form>
+
+                    <!-- Forgot Password Form -->
+                    <form class="login-form-main" id="forgotPasswordForm" style="display: none;">
+                        <div class="form-group-login">
+                            <label for="resetEmail">البريد الإلكتروني</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="resetEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                            </div>
+                            <small style="color: var(--text-light); margin-top: 0.5rem; display: block;">
+                                سنرسل لك رابط إعادة تعيين كلمة المرور على بريدك الإلكتروني
+                            </small>
+                        </div>
+                        <button type="submit" class="btn-login">إرسال رابط الإعادة</button>
+                        <div class="signup-link">
+                            <p><a href="#" onclick="showLoginForm(); return false;">العودة لتسجيل الدخول</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>Sarl Novo Transit</h2>
+                    <span>خدمات العبور الجمركي</span>
+                </div>
+                <button class="btn-login-nav" onclick="openLogin()">تسجيل الدخول</button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#about" class="nav-link">من نحن</a></li>
+                    <li><a href="#services" class="nav-link">خدماتنا</a></li>
+                    <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+                    <li><a href="#orders" class="nav-link">طلباتي</a></li>
+                    <li><a href="#admin" class="nav-link admin-link">لوحة الإدارة</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-image-container">
+            <img src="https://images.unsplash.com/photo-1601581875101-85b403a39826?w=1920&q=80" alt="شاحنة نقل بضائع" class="hero-background-image">
+            <div class="hero-image-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Sarl Novo Transit</h1>
+                <p class="hero-subtitle">حلول شاملة للعبور الجمركي والنقل اللوجستي</p>
+                <p class="hero-description">نقدم خدمات احترافية في مجال الترانزيت الجمركي، التخليص الجمركي، والنقل الدولي مع فريق متخصص وذو خبرة عالية</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">اكتشف خدماتنا</a>
+                    <a href="#contact" class="btn btn-secondary">تواصل معنا</a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">من نحن</h2>
+                <p class="section-subtitle">شركة رائدة في مجال خدمات العبور الجمركي</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>خبرة تمتد لسنوات</h3>
+                    <p>شركة Sarl Novo Transit هي شركة متخصصة في تقديم خدمات العبور الجمركي والنقل اللوجستي. نحن نقدم حلولاً شاملة لعملائنا في مجال الترانزيت الجمركي والتخليص الجمركي.</p>
+                    <p>نتميز بخبرة واسعة في التعامل مع الجمارك وإجراءات الترانزيت، مما يضمن إتمام عملياتكم بسرعة وكفاءة عالية.</p>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">✓</div>
+                            <h4>خبرة واسعة</h4>
+                            <p>سنوات من الخبرة في مجال العبور الجمركي</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <h4>سرعة في التنفيذ</h4>
+                            <p>إتمام الإجراءات في أسرع وقت ممكن</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔒</div>
+                            <h4>موثوقية</h4>
+                            <p>ضمان أمان وسرية جميع المعاملات</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💼</div>
+                            <h4>احترافية</h4>
+                            <p>فريق محترف ومدرب على أعلى مستوى</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80" alt="حاويات شحن" class="about-image-photo">
+                        <div class="image-overlay-gradient"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">خدماتنا</h2>
+                <p class="section-subtitle">نقدم مجموعة شاملة من الخدمات الجمركية واللوجستية</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1601581875101-85b403a39826?w=600&q=80" alt="الترانزيت الجمركي" class="service-photo">
+                    </div>
+                    <h3>الترانزيت الجمركي</h3>
+                    <p>خدمات الترانزيت الجمركي للبضائع عبر الحدود مع ضمان إتمام جميع الإجراءات القانونية بسرعة وكفاءة</p>
+                    <ul class="service-features">
+                        <li>إعداد مستندات الترانزيت</li>
+                        <li>التنسيق مع الجمارك</li>
+                        <li>متابعة البضائع</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80" alt="التخليص الجمركي" class="service-photo">
+                    </div>
+                    <h3>التخليص الجمركي</h3>
+                    <p>خدمات التخليص الجمركي الشاملة لجميع أنواع البضائع مع ضمان الامتثال الكامل للقوانين واللوائح</p>
+                    <ul class="service-features">
+                        <li>إعداد الإعلانات الجمركية</li>
+                        <li>دفع الرسوم الجمركية</li>
+                        <li>استخراج البضائع</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="النقل الدولي" class="service-photo">
+                    </div>
+                    <h3>النقل الدولي</h3>
+                    <p>خدمات النقل الدولي للبضائع عبر مختلف الطرق البرية والبحرية والجوية</p>
+                    <ul class="service-features">
+                        <li>النقل البري</li>
+                        <li>النقل البحري</li>
+                        <li>النقل الجوي</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt="الخدمات اللوجستية" class="service-photo">
+                    </div>
+                    <h3>الخدمات اللوجستية</h3>
+                    <p>حلول لوجستية متكاملة تشمل التخزين والتوزيع وإدارة سلسلة التوريد</p>
+                    <ul class="service-features">
+                        <li>التخزين المؤقت</li>
+                        <li>التوزيع</li>
+                        <li>إدارة المخزون</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80" alt="الاستشارات الجمركية" class="service-photo">
+                    </div>
+                    <h3>الاستشارات الجمركية</h3>
+                    <p>استشارات متخصصة في القوانين الجمركية واللوائح الدولية للتجارة</p>
+                    <ul class="service-features">
+                        <li>استشارات قانونية</li>
+                        <li>دراسة الجدوى</li>
+                        <li>التخطيط الجمركي</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1553729459-66a329c2d0b5?w=600&q=80" alt="خدمات التأمين" class="service-photo">
+                    </div>
+                    <h3>خدمات التأمين</h3>
+                    <p>تأمين شامل للبضائع أثناء النقل والترانزيت لحماية استثماراتكم</p>
+                    <ul class="service-features">
+                        <li>تأمين النقل</li>
+                        <li>تأمين البضائع</li>
+                        <li>التعويضات</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لماذا تختارنا</h2>
+                <p class="section-subtitle">نقدم قيمة مضافة لعملائنا من خلال التميز في الخدمة</p>
+            </div>
+            <div class="why-us-grid">
+                <div class="why-item">
+                    <div class="why-number">01</div>
+                    <h3>خبرة واسعة</h3>
+                    <p>سنوات من الخبرة في التعامل مع مختلف أنواع البضائع والجمارك</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">02</div>
+                    <h3>سرعة التنفيذ</h3>
+                    <p>إتمام جميع الإجراءات في أسرع وقت ممكن دون تأخير</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">03</div>
+                    <h3>أسعار تنافسية</h3>
+                    <p>أسعار عادلة وشفافة تناسب جميع الميزانيات</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-number">04</div>
+                    <h3>دعم مستمر</h3>
+                    <p>فريق دعم متاح على مدار الساعة لمساعدتكم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">اتصل بنا</h2>
+                <p class="section-subtitle">نحن هنا لمساعدتكم - تواصلوا معنا اليوم</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <h4>العنوان</h4>
+                            <p>الجزائر - (يرجى تحديث العنوان)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-text">
+                            <h4>الهاتف</h4>
+                            <p>+213 XXX XXX XXX</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-text">
+                            <h4>البريد الإلكتروني</h4>
+                            <p>info@novotransit.dz</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🕒</div>
+                        <div class="info-text">
+                            <h4>ساعات العمل</h4>
+                            <p>الأحد - الخميس: 8:00 - 17:00</p>
+                            <p>الجمعة - السبت: مغلق</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">الموضوع</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section id="orders" class="orders">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">طلباتي</h2>
+                <p class="section-subtitle">عرض جميع الطلبات والاستفسارات المقدمة</p>
+            </div>
+            <div class="orders-container">
+                <div id="ordersList" class="orders-list">
+                    <div class="no-orders">
+                        <div class="no-orders-icon">📋</div>
+                        <h3>لا توجد طلبات حالياً</h3>
+                        <p>لم تقم بتقديم أي طلبات بعد. يمكنك تقديم طلب جديد من قسم <a href="#contact">اتصل بنا</a></p>
+                    </div>
+                </div>
+                <div class="orders-actions">
+                    <button class="btn btn-secondary" id="clearOrdersBtn" style="display: none;">حذف جميع الطلبات</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel Section -->
+    <section id="admin" class="admin-panel">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لوحة الإدارة</h2>
+                <p class="section-subtitle">إدارة الطلبات والاتصال بالعملاء</p>
+            </div>
+
+            <!-- Admin Login -->
+            <div id="adminLogin" class="admin-login">
+                <div class="login-card">
+                    <h3>تسجيل الدخول للإدارة</h3>
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <label for="adminPassword">كلمة المرور</label>
+                            <input type="password" id="adminPassword" placeholder="أدخل كلمة المرور" required>
+                            <small>كلمة المرور الافتراضية: admin123</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">دخول</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>إجمالي الطلبات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <h3 id="pendingOrders">0</h3>
+                            <p>قيد المراجعة</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3 id="completedOrders">0</h3>
+                            <p>مكتملة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-actions">
+                    <button class="btn btn-secondary" onclick="logoutAdmin()">تسجيل الخروج</button>
+                    <button class="btn btn-primary" onclick="refreshAdminOrders()">تحديث</button>
+                </div>
+
+                <div class="admin-orders-list" id="adminOrdersList">
+                    <div class="no-orders">
+                        <div class="no-orders-icon">📋</div>
+                        <h3>لا توجد طلبات حالياً</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sarl Novo Transit</h3>
+                    <p>شركة متخصصة في خدمات العبور الجمركي والنقل اللوجستي</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#services">الترانزيت الجمركي</a></li>
+                        <li><a href="#services">التخليص الجمركي</a></li>
+                        <li><a href="#services">النقل الدولي</a></li>
+                        <li><a href="#services">الخدمات اللوجستية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعنا</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sarl Novo Transit. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="security.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
