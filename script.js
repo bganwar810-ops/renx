@@ -333,9 +333,18 @@ function checkAdminLogin() {
     }
 }
 
+function updateAdminNavVisibility() {
+    const adminNavItem = document.querySelector('.admin-nav-item');
+    if (adminNavItem) {
+        const isAdmin = sessionStorage.getItem('adminLoggedIn') === 'true';
+        adminNavItem.classList.toggle('visible', isAdmin);
+    }
+}
+
 function showAdminLogin() {
     document.getElementById('adminLogin').style.display = 'block';
     document.getElementById('adminDashboard').style.display = 'none';
+    updateAdminNavVisibility();
 }
 
 function showAdminDashboard() {
@@ -343,6 +352,7 @@ function showAdminDashboard() {
     document.getElementById('adminDashboard').style.display = 'block';
     displayAdminOrders();
     updateAdminStats();
+    updateAdminNavVisibility();
 }
 
 function logoutAdmin() {
@@ -514,6 +524,7 @@ function deleteOrder(orderId, isAdmin = false) {
 
 // Check admin login on page load
 document.addEventListener('DOMContentLoaded', () => {
+    updateAdminNavVisibility();
     if (document.getElementById('adminLogin')) {
         checkAdminLogin();
     }

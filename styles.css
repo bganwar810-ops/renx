@@ -1872,6 +1872,14 @@ section {
     border-radius: 5px;
 }
 
+.admin-nav-item {
+    display: none;
+}
+
+.admin-nav-item.visible {
+    display: list-item;
+}
+
 /* Footer */
 .footer {
     background: linear-gradient(135deg, #0a0e27 0%, #0f172a 50%, #1e293b 100%);
